@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="title-bar">
+      <span class="title-drag">🍅 番茄钟</span>
+    </div>
+
+    <div class="timer-section">
+      <div class="progress-ring">
+        <svg width="220" height="220" viewBox="0 0 220 220">
+          <circle class="ring-bg" cx="110" cy="110" r="100" />
+          <circle
+            class="ring-progress"
+            id="progressCircle"
+            cx="110" cy="110" r="100"
+            stroke-dasharray="628.32"
+            stroke-dashoffset="0"
+          />
+        </svg>
+        <div class="timer-center">
+          <div class="session-label" id="sessionLabel">工作时间</div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="startBtn">▶ 开始</button>
+      <button class="btn btn-secondary" id="pauseBtn" disabled>⏸ 暂停</button>
+      <button class="btn btn-reset" id="resetBtn">↺ 重置</button>
+    </div>
+
+    <div class="stats">
+      <span>🍅 已完成: <strong id="pomodoroCount">0</strong></span>
+    </div>
+
+    <div class="settings">
+      <div class="setting-group">
+        <label>工作时间 (分钟)</label>
+        <input type="number" id="workTimeInput" value="25" min="1" max="90" />
+      </div>
+      <div class="setting-group">
+        <label>休息时间 (分钟)</label>
+        <input type="number" id="breakTimeInput" value="5" min="1" max="30" />
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

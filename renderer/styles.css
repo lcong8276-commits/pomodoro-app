@@ -1,0 +1,203 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}
+
+.container {
+  width: 340px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.title-bar {
+  width: 100%;
+  text-align: center;
+  -webkit-app-region: drag;
+  padding: 8px 0 4px;
+}
+
+.title-drag {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e17055;
+  letter-spacing: 1px;
+}
+
+/* ---- Progress Ring ---- */
+.timer-section {
+  position: relative;
+  margin: 4px 0;
+}
+
+.progress-ring {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #2d2d4a;
+  stroke-width: 6;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #e17055;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 110px 110px;
+  transition: stroke-dashoffset 0.5s ease, stroke 0.5s ease;
+}
+
+.timer-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.session-label {
+  font-size: 13px;
+  color: #b2bec3;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.timer-display {
+  font-size: 56px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+/* ---- Controls ---- */
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: #e17055;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #d35400;
+}
+
+.btn-secondary {
+  background: #636e72;
+  color: #fff;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #4a5568;
+}
+
+.btn-reset {
+  background: transparent;
+  color: #b2bec3;
+  border: 1px solid #636e72;
+}
+
+.btn-reset:hover:not(:disabled) {
+  color: #fff;
+  border-color: #b2bec3;
+}
+
+/* ---- Stats ---- */
+.stats {
+  font-size: 14px;
+  color: #b2bec3;
+}
+
+.stats strong {
+  color: #e17055;
+  font-size: 16px;
+}
+
+/* ---- Settings ---- */
+.settings {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.setting-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.setting-group label {
+  font-size: 11px;
+  color: #636e72;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.setting-group input {
+  width: 60px;
+  padding: 6px 8px;
+  border: 1px solid #2d2d4a;
+  border-radius: 6px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.setting-group input:focus {
+  border-color: #e17055;
+}
+
+.setting-group input[type="number"]::-webkit-inner-spin-button {
+  opacity: 1;
+}
